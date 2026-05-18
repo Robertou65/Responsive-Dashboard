@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseBoard | Dashboard Administrativo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+    <input class="visually-hidden" type="checkbox" id="sidebar-collapse-toggle" />
+    <input class="visually-hidden" type="checkbox" id="mobile-nav-toggle" />
+
+    <div class="dashboard-layout">
+      <aside class="sidebar" aria-label="Barra lateral">
+        <div class="sidebar__brand">
+          <p class="sidebar__logo" aria-label="Nombre del sistema">PulseBoard</p>
+          <div class="sidebar__actions">
+            <label
+              for="sidebar-collapse-toggle"
+              class="icon-button sidebar__collapse"
+              aria-label="Colapsar barra lateral"
+              title="Colapsar barra lateral"
+            >
+              <span aria-hidden="true">◀</span>
+            </label>
+            <label
+              for="mobile-nav-toggle"
+              class="icon-button sidebar__mobile-close"
+              aria-label="Cerrar menú de navegación"
+              title="Cerrar menú"
+            >
+              <span aria-hidden="true">✕</span>
+            </label>
+          </div>
+        </div>
+
+        <nav class="sidebar__nav" role="navigation" aria-label="Navegación principal">
+          <a class="nav-item nav-item--active" href="#" aria-current="page">
+            <span aria-hidden="true">🏠</span>
+            <span class="nav-item__text">Inicio</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span aria-hidden="true">📦</span>
+            <span class="nav-item__text">Inventario</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span aria-hidden="true">🛒</span>
+            <span class="nav-item__text">Ventas</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span aria-hidden="true">👥</span>
+            <span class="nav-item__text">Usuarios</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span aria-hidden="true">📈</span>
+            <span class="nav-item__text">Analítica</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span aria-hidden="true">⚙️</span>
+            <span class="nav-item__text">Ajustes</span>
+          </a>
+        </nav>
+      </aside>
+
+      <header class="topbar" role="banner">
+        <div class="topbar__left">
+          <label
+            for="mobile-nav-toggle"
+            class="icon-button topbar__menu-trigger"
+            aria-label="Abrir menú de navegación"
+            title="Abrir menú"
+          >
+            <span aria-hidden="true">☰</span>
+          </label>
+          <h1 class="topbar__title">Resumen general</h1>
+        </div>
+
+        <form class="search" role="search" aria-label="Buscar en el dashboard">
+          <label class="visually-hidden" for="global-search">Buscar</label>
+          <input id="global-search" type="search" placeholder="Buscar productos, pedidos o usuarios..." />
+        </form>
+
+        <div class="topbar__actions">
+          <button type="button" class="icon-button" aria-label="Ver notificaciones">🔔</button>
+          <button type="button" class="icon-button" aria-label="Acciones rápidas">⚡</button>
+          <button type="button" class="user-chip" aria-label="Perfil de usuario">
+            <img src="https://via.placeholder.com/72x72.png?text=RB" alt="Avatar de Robert Brown" />
+            <span>Robert</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="content" role="main">
+        <section class="metrics" aria-label="Tarjetas de métricas principales">
+          <article class="card metric-card">
+            <p class="metric-card__label">Ventas del mes</p>
+            <p class="metric-card__value">$84,290</p>
+            <p class="metric-card__trend metric-card__trend--up">▲ +14.8%</p>
+          </article>
+
+          <article class="card metric-card">
+            <p class="metric-card__label">Usuarios activos</p>
+            <p class="metric-card__value">12,504</p>
+            <p class="metric-card__trend metric-card__trend--up">▲ +6.2%</p>
+          </article>
+
+          <article class="card metric-card">
+            <p class="metric-card__label">Pedidos abiertos</p>
+            <p class="metric-card__value">328</p>
+            <p class="metric-card__trend metric-card__trend--down">▼ -2.1%</p>
+          </article>
+
+          <article class="card metric-card">
+            <p class="metric-card__label">Inventario crítico</p>
+            <p class="metric-card__value">19</p>
+            <p class="metric-card__trend metric-card__trend--down">▼ -8.4%</p>
+          </article>
+        </section>
+
+        <section class="content-grid" aria-label="Paneles de análisis y operaciones">
+          <article class="card chart-card" aria-label="Gráfico de ingresos por semana">
+            <div class="panel-head">
+              <h2>Ingresos semanales</h2>
+              <button type="button" class="action-pill">Exportar</button>
+            </div>
+            <div class="bar-chart" aria-hidden="true">
+              <div class="bar" style="--bar-height: 64%"><span>Lun</span></div>
+              <div class="bar" style="--bar-height: 78%"><span>Mar</span></div>
+              <div class="bar" style="--bar-height: 58%"><span>Mié</span></div>
+              <div class="bar" style="--bar-height: 84%"><span>Jue</span></div>
+              <div class="bar" style="--bar-height: 92%"><span>Vie</span></div>
+              <div class="bar" style="--bar-height: 70%"><span>Sáb</span></div>
+              <div class="bar" style="--bar-height: 48%"><span>Dom</span></div>
+            </div>
+          </article>
+
+          <article class="card table-card" aria-label="Tabla de pedidos recientes">
+            <div class="panel-head">
+              <h2>Pedidos recientes</h2>
+              <button type="button" class="action-pill">Ver todo</button>
+            </div>
+            <div class="table-wrap" role="region" aria-label="Pedidos recientes">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Pedido">#10482</td>
+                    <td data-label="Cliente">Acme Labs</td>
+                    <td data-label="Estado"><span class="status status--success">Completado</span></td>
+                    <td data-label="Total">$1,290</td>
+                    <td data-label="Acción"><button type="button" class="mini-btn">Detalle</button></td>
+                  </tr>
+                  <tr>
+                    <td data-label="Pedido">#10476</td>
+                    <td data-label="Cliente">Nova Energy</td>
+                    <td data-label="Estado"><span class="status status--warning">En proceso</span></td>
+                    <td data-label="Total">$820</td>
+                    <td data-label="Acción"><button type="button" class="mini-btn">Detalle</button></td>
+                  </tr>
+                  <tr>
+                    <td data-label="Pedido">#10471</td>
+                    <td data-label="Cliente">Blue Vertex</td>
+                    <td data-label="Estado"><span class="status status--danger">Atrasado</span></td>
+                    <td data-label="Total">$430</td>
+                    <td data-label="Acción"><button type="button" class="mini-btn">Detalle</button></td>
+                  </tr>
+                  <tr>
+                    <td data-label="Pedido">#10468</td>
+                    <td data-label="Cliente">Vega Retail</td>
+                    <td data-label="Estado"><span class="status status--success">Completado</span></td>
+                    <td data-label="Total">$2,050</td>
+                    <td data-label="Acción"><button type="button" class="mini-btn">Detalle</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card activity-card" aria-label="Actividad reciente del sistema">
+            <div class="panel-head">
+              <h2>Actividad reciente</h2>
+            </div>
+            <ul class="activity-list">
+              <li><span aria-hidden="true">✅</span> Se completó la orden #10482.</li>
+              <li><span aria-hidden="true">📦</span> Inventario actualizado para producto PX-88.</li>
+              <li><span aria-hidden="true">👤</span> Nuevo usuario registrado en el portal B2B.</li>
+              <li><span aria-hidden="true">⚠️</span> Stock bajo en 3 productos críticos.</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer" role="contentinfo">
+        <p>PulseBoard Dashboard · Autor: Robert H. · 2026 · Diseño UI inspirado en paneles SaaS modernos.</p>
+      </footer>
+    </div>
+    <label
+      for="mobile-nav-toggle"
+      class="mobile-overlay"
+      aria-label="Cerrar menú al tocar fuera de la barra lateral"
+      title="Cerrar menú"
+    ></label>
+  </body>
+</html>
